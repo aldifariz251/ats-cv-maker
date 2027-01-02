@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ATS CV Maker
 
-## Getting Started
+Aplikasi web pembuat CV ramah ATS (*Applicant Tracking System*) berbasis **Next.js (App Router)**, **TypeScript**, dan **Tailwind CSS**. Dirancang agar cepat, ringan, dan sepenuhnya berjalan di sisi klien (*client-side*) dengan pratinjau langsung lembar A4.
 
-First, run the development server:
+## ✨ Fitur Utama
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Kustomisasi Section Dinamis:**
+  - Ganti nama *section* sesuka hati (mis. *Profil & Kontak*, *Pengalaman*, *Proyek Portofolio*, *Pendidikan*, *Keahlian*).
+  - Urutkan ulang *section* dan *item* di dalamnya menggunakan tombol naik/turun (`↑`/`↓`).
+  - Tambah *section* kustom baru (mis. *Sertifikasi*, *Organisasi*, *Publikasi*) dan hapus bila tidak diperlukan.
+- **Split-Pane Editor & Live Preview A4:**
+  - Panel editor dan pratinjau A4 dengan *scroll* terpisah serta lebar panel yang dapat digeser (*resizable divider*).
+  - Fitur *zoom* (`−`, `+`, `Fit`, serta `Ctrl + Scroll`) pada pratinjau A4.
+  - **Click-to-Jump:** Klik elemen pada pratinjau A4 (dilengkapi sorotan kotak biru saat *hover*) untuk langsung melompat ke kolom editor terkait.
+- **Kustomisasi Tipografi & Margin:**
+  - Pilihan font ATS (*Arial*, *Georgia*, *Times New Roman*, *Sans Modern*), ukuran font (`9.5pt`–`10.5pt`), dan margin halaman (`Narrow`, `Normal`, `Wide`).
+- **Dua Opsi Ekspor PDF:**
+  - **Cetak PDF (`window.print()`):** Menggunakan `@media print` bersih dengan *spacer* tabel untuk menjaga konsistensi margin atas-bawah di halaman 2+ tanpa URL/judul halaman bawaan browser.
+  - **Download PDF (`html2pdf.js`):** Mengunduh langsung berkas `.pdf` dengan penamaan otomatis (`CV_ATS_Nama Lengkap_Tanggal.pdf`).
+- **Penyimpanan Lokal & Backup JSON:**
+  - *Auto-save* otomatis ke `localStorage` browser.
+  - Fitur **Export JSON** dan **Import JSON** (dilengkapi normalisasi otomatis untuk kompatibilitas struktur data lama).
+- **Responsif:**
+  - Dilengkapi *tab switcher* khusus (`Editor CV` / `Pratinjau A4`) pada layar kecil/mobile (`≤ 960px`).
+
+## 🛠️ Teknologi yang Digunakan
+
+- [Next.js](https://nextjs.org/) (App Router)
+- [React](https://react.dev/) & [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [html2pdf.js](https://ekoopmans.github.io/html2pdf.js/)
+
+## 📁 Struktur Proyek
+
+```text
+src/
+├── app/
+│   ├── globals.css          # Gaya lembar A4, hover click-to-jump, scrollbar, & @media print
+│   ├── layout.tsx           # Konfigurasi metadata & font Geist
+│   └── page.tsx             # Workspace utama, state management, localStorage, & split-pane
+├── components/
+│   ├── A4Sheet.tsx          # Renderer dokumen A4 dinamis dengan spacer tabel cetak
+│   ├── CvEditorPanel.tsx    # Editor akordion dinamis, tambah/hapus/urutkan section
+│   ├── CvPreviewPanel.tsx   # Panel pratinjau A4 dengan kontrol zoom
+│   └── CvToolbar.tsx        # Toolbar template, tipografi, margin, JSON, Cetak & Download PDF
+├── data/
+│   └── cvPresets.ts         # Template umum & helper normalisasi data (normalizeCvData)
+├── types/
+│   └── cv.ts                # Definisi tipe TypeScript untuk CvData, CvSection, dll.
+└── utils/
+    ├── filename.ts          # Pembentuk nama file PDF/JSON otomatis
+    └── pdfExport.ts         # Logika ekspor html2pdf.js (termasuk sanitasi warna lab())
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🚀 Menjalankan Secara Lokal
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. **Clone repositori ini:**
+   ```bash
+   git clone <url-repositori-anda>
+   cd <nama-folder-proyek>
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+2. **Install dependensi:**
+   ```bash
+   npm install
+   ```
 
-## Learn More
+3. **Jalankan server pengembangan:**
+   ```bash
+   npm run dev
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+4. Buka `http://localhost:3000` di browser Anda.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📝 Catatan Ekspor PDF
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Cetak PDF (Browser):** Direkomendasikan jika Anda menginginkan teks 100% vektor yang mudah dibaca oleh sistem ATS. Pastikan opsi *Headers and footers* dimatikan pada dialog cetak browser jika masih muncul.
+- **Download PDF (`html2pdf.js`):** Direkomendasikan untuk unduhan cepat dengan nama file otomatis. Karena menggunakan *rasterization* `html2canvas`, posisi garis atau jarak baris bisa sedikit berbeda dibanding hasil cetak browser.
 
-## Deploy on Vercel
+## 📄 Lisensi
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Bebas digunakan dan dimodifikasi untuk kebutuhan pribadi maupun portofolio.
