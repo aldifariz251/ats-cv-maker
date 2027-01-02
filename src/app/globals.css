@@ -1,26 +1,257 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --cv-font: Arial, Helvetica, sans-serif;
+  --cv-size: 10pt;
+  --cv-margin-v: 14mm;
+  --cv-margin-h: 16mm;
+  --cv-margin: var(--cv-margin-v) var(--cv-margin-h);
+  --cv-line: 1.38;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Scrollbar halus & ringan pada panel editor dan pratinjau */
+#editorPanel::-webkit-scrollbar,
+#previewPanel::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+#editorPanel::-webkit-scrollbar-track,
+#previewPanel::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#editorPanel::-webkit-scrollbar-thumb,
+#previewPanel::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+#editorPanel::-webkit-scrollbar-thumb:hover,
+#previewPanel::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.a4-sheet {
+  width: 210mm;
+  min-height: 297mm;
+  background: #ffffff;
+  color: #000000;
+  padding: var(--cv-margin);
+  font-family: var(--cv-font);
+  font-size: var(--cv-size);
+  line-height: var(--cv-line);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+  border: 1px solid #e2e8f0;
+  border-radius: 2px;
+}
+
+.a4-sheet [data-jump] {
+  cursor: pointer;
+  border-radius: 2px;
+  transition: outline-color 0.14s ease, background-color 0.14s ease;
+}
+
+.a4-sheet [data-jump]:hover:not(:has([data-jump]:hover)) {
+  outline: 1.5px solid rgba(37, 99, 235, 0.65);
+  outline-offset: 2px;
+  background-color: rgba(37, 99, 235, 0.05);
+}
+
+.cv-header {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.cv-name {
+  font-size: 1.5em;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.cv-contact-line {
+  font-size: 0.9em;
+  color: #111111;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.cv-contact-sep {
+  color: #555555;
+  margin: 0 6px;
+}
+
+.cv-summary {
+  margin-bottom: 9px;
+  text-align: left;
+}
+
+.cv-section {
+  margin-top: 8px;
+}
+
+.cv-section-title {
+  font-size: 1em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  border-bottom: 1px solid #000000;
+  padding-bottom: 2px;
+  margin-bottom: 5px;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+.cv-entry {
+  margin-bottom: 6px;
+}
+
+.cv-entry-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.cv-entry-title {
+  font-weight: 700;
+}
+
+.cv-entry-period {
+  font-size: 0.92em;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cv-entry-sub {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 0.95em;
+  margin-bottom: 2px;
+}
+
+.cv-role {
+  font-style: italic;
+}
+
+.cv-location {
+  font-size: 0.92em;
+}
+
+.cv-bullets {
+  list-style-type: disc;
+  margin-left: 18px;
+  margin-top: 2px;
+}
+
+.cv-bullets li {
+  margin-bottom: 1.5px;
+}
+
+.cv-skill-row {
+  margin-bottom: 2.5px;
+}
+
+.cv-skill-cat {
+  font-weight: 700;
+}
+
+@keyframes jumpHighlight {
+  0% {
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.35);
+    border-color: #2563eb;
+    background-color: #eff6ff;
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0);
+    border-color: #e2e8f0;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.jump-highlight {
+  animation: jumpHighlight 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.print-layout-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.print-layout-table > thead,
+.print-layout-table > tfoot {
+  display: none;
+}
+
+.print-layout-table > tbody > tr > td {
+  padding: 0;
+  vertical-align: top;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    width: 210mm !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-reset {
+    display: block !important;
+    position: static !important;
+    width: 210mm !important;
+    max-width: 210mm !important;
+    min-width: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    transform: none !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .a4-sheet {
+    width: 210mm !important;
+    min-height: auto !important;
+    padding: 0 var(--cv-margin-h) !important;
+    margin: 0 auto !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    transform: none !important;
+  }
+
+  .print-layout-table > thead {
+    display: table-header-group;
+  }
+
+  .print-layout-table > tfoot {
+    display: table-footer-group;
+  }
+
+  .print-page-spacer {
+    height: var(--cv-margin-v);
+  }
 }
